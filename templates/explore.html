@@ -1,0 +1,873 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar-left">
+    <h3 class="sidebar-title">Navigate</h3>
+    <a href="{{ url_for('home') }}" class="category-item">🌿 Back to Forum</a>
+    <a href="{{ url_for('todays_win') }}" class="category-item">☀️ Today's Win</a>
+    <a href="{{ url_for('emotions') }}" class="category-item">🧠 Understand Emotions</a>
+    <hr class="divider"/>
+    <h3 class="sidebar-title">Jump to</h3>
+    <a href="#" class="category-item tab-jump" data-tab="selfcare">🌿 Self Care</a>
+    <a href="#" class="category-item tab-jump" data-tab="diet">🥗 Healthy Diet</a>
+    <a href="#" class="category-item tab-jump" data-tab="yoga">🧘 Yoga & Exercise</a>
+    <a href="#" class="category-item tab-jump" data-tab="music">🎵 Music Healing</a>
+    <a href="#" class="category-item tab-jump" data-tab="fun">🎨 Fun Activities</a>
+    <a href="#" class="category-item tab-jump" data-tab="spiritual">🕊️ Spiritual</a>
+    <a href="#" class="category-item tab-jump" data-tab="animals">🐾 Animal Healing</a>
+    <a href="#" class="category-item tab-jump" data-tab="stories">📖 Stories & More</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="feed">
+
+    <div class="win-header">
+      <div style="font-size:2.5rem">✨</div>
+      <div>
+        <h2 class="feed-title" style="margin-bottom:0.2rem">Explore & Thrive</h2>
+        <p style="color:var(--muted);font-size:0.9rem">Tips, guides and resources to help you feel your best 💚</p>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="selfcare">🌿 Self Care</button>
+      <button class="tab-btn" data-tab="diet">🥗 Diet</button>
+      <button class="tab-btn" data-tab="yoga">🧘 Yoga</button>
+      <button class="tab-btn" data-tab="music">🎵 Music</button>
+      <button class="tab-btn" data-tab="fun">🎨 Fun</button>
+      <button class="tab-btn" data-tab="spiritual">🕊️ Spiritual</button>
+      <button class="tab-btn" data-tab="animals">🐾 Animals</button>
+      <button class="tab-btn" data-tab="stories">📖 Stories</button>
+    </div>
+
+    <!-- SELF CARE -->
+    <div class="tab-content active" id="tab-selfcare">
+      <div class="explore-section-card">
+        <div class="explore-section-header" style="background:linear-gradient(135deg,#e8f5e9,#f0fdf4)">
+          <span style="font-size:2.5rem">🌿</span>
+          <div>
+            <h3 class="explore-section-title">Genuine Self Care Tips</h3>
+            <p class="explore-section-tagline">Not bubble baths — the real stuff that keeps you going 💚</p>
+          </div>
+        </div>
+        <div class="explore-section-body">
+          <div class="explore-block">
+            <h4 class="explore-block-title">😴 Sleep — Your Most Powerful Tool</h4>
+            <ul class="explore-list">
+              <li>Aim for <strong>7–9 hours</strong> every night — your brain literally cleans itself during sleep</li>
+              <li>Set a consistent sleep time even on weekends — your body clock loves routine</li>
+              <li>No screens 30 minutes before bed — blue light blocks melatonin (your sleep hormone)</li>
+              <li>Keep your room cool and dark — body temperature must drop to fall asleep properly</li>
+              <li>If you can't sleep, get up and do something calm — lying awake anxious makes it worse</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">💧 Hydration — The Overlooked Fix</h4>
+            <ul class="explore-list">
+              <li>Drink <strong>6–8 glasses of water</strong> daily — most students are chronically dehydrated</li>
+              <li>Dehydration causes headaches, fatigue and brain fog students blame on stress</li>
+              <li>Keep a water bottle on your desk — if it's visible, you'll drink it</li>
+              <li>Feeling tired at 3pm? Drink water before reaching for coffee</li>
+              <li>Herbal teas count — chamomile before bed, peppermint for focus</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">📵 Digital Boundaries — Protect Your Mind</h4>
+            <ul class="explore-list">
+              <li>Set app time limits on social media — even 30 mins less daily makes a difference</li>
+              <li>Turn off all non-essential notifications — every ping breaks focus for 23 minutes</li>
+              <li>Have one hour per day completely phone-free — meals, walks or before bed</li>
+              <li>Unfollow accounts that make you feel bad about yourself — this is self care</li>
+              <li>Limit news to once per day maximum — it is designed to create anxiety</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">📓 Journalling — Empty Your Mental RAM</h4>
+            <ul class="explore-list">
+              <li>Write <strong>3 things you're grateful for</strong> each morning — takes 2 minutes, shifts your mindset</li>
+              <li>Do a brain dump when overwhelmed — write everything in your head onto paper</li>
+              <li>End your day by writing one win, however small — trains your brain to notice progress</li>
+              <li>You don't need to be a good writer — nobody is reading it but you</li>
+              <li>Even bullet points count — it is the act of externalising thoughts that helps</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🤝 Asking for Help — The Strongest Thing You Can Do</h4>
+            <ul class="explore-list">
+              <li>Your university has <strong>free counselling</strong> — most students never use it</li>
+              <li>Ask for deadline extensions before you miss them, not after</li>
+              <li>Disability support services exist for mental health too, not just physical conditions</li>
+              <li>Tell someone when you are struggling — silence makes everything worse</li>
+              <li>Asking for help is a skill — the most successful people do it constantly</li>
+            </ul>
+          </div>
+          <div class="explore-yt-section">
+            <h4 class="explore-block-title">🎥 Watch & Learn (Free YouTube)</h4>
+            <div class="yt-links">
+              <a href="https://www.youtube.com/watch?v=3QIfkeA6HBY" target="_blank" class="yt-link">▶ Self Care Habits That Actually Work — Psych2Go</a>
+              <a href="https://www.youtube.com/watch?v=BiWDsfZ3ZZo" target="_blank" class="yt-link">▶ 10 Self Care Tips for Students — Doctor Mike</a>
+              <a href="https://www.youtube.com/watch?v=mFtMRnDqtkY" target="_blank" class="yt-link">▶ How to Build a Self Care Routine as a Student</a>
+            </div>
+          </div>
+          <div class="explore-pro-section">
+            <h4 class="explore-block-title">🔗 Professional Resources</h4>
+            <div class="pro-links">
+              <a href="https://www.nhs.uk/every-mind-matters/" target="_blank" class="pro-link">🧠 NHS Every Mind Matters — Free personalised mental health plan</a>
+              <a href="https://www.studentminds.org.uk" target="_blank" class="pro-link">🎓 Student Minds — Self care guide for students</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIET -->
+    <div class="tab-content" id="tab-diet">
+      <div class="explore-section-card">
+        <div class="explore-section-header" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">
+          <span style="font-size:2.5rem">🥗</span>
+          <div>
+            <h3 class="explore-section-title">Healthy Eating on a Student Budget</h3>
+            <p class="explore-section-tagline">Better than toast for every meal 😄 💚</p>
+          </div>
+        </div>
+        <div class="explore-section-body">
+          <div class="explore-block">
+            <h4 class="explore-block-title">🧠 How Food Affects Your Mental Health</h4>
+            <ul class="explore-list">
+              <li>Your gut and brain are directly connected — what you eat affects how you feel emotionally</li>
+              <li>Sugar spikes cause mood crashes — the afternoon slump after a sugary lunch is real</li>
+              <li>Omega-3 (oily fish, walnuts, flaxseed) directly reduces anxiety and depression</li>
+              <li>Skipping meals causes blood sugar drops that trigger irritability and poor concentration</li>
+              <li>Eating every 3–4 hours keeps your mood and energy stable throughout the day</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🛒 Budget Shopping Tips</h4>
+            <ul class="explore-list">
+              <li>Buy <strong>frozen vegetables</strong> — as nutritious as fresh but a fraction of the cost</li>
+              <li><strong>Eggs</strong> are the ultimate student food — cheap, protein-rich, quick to cook</li>
+              <li><strong>Tinned beans and lentils</strong> — filling, cheap, high in protein and fibre</li>
+              <li><strong>Porridge oats</strong> — cheap, slow release energy, keeps you full all morning</li>
+              <li>Shop at Aldi or Lidl — same quality as big supermarkets at much lower prices</li>
+              <li>Meal prep Sundays — cook a big batch to last the whole week</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">⚡ Quick Healthy Meals Under £2</h4>
+            <ul class="explore-list">
+              <li><strong>Egg fried rice</strong> — leftover rice, 2 eggs, frozen peas, soy sauce — 10 minutes</li>
+              <li><strong>Lentil soup</strong> — red lentils, tinned tomatoes, onion, spices — feeds you 3 days</li>
+              <li><strong>Baked potato</strong> with beans and cheese — filling, balanced and incredibly cheap</li>
+              <li><strong>Overnight oats</strong> — oats, milk, banana, honey — 2 minute prep the night before</li>
+              <li><strong>Stir fry</strong> — any frozen veg, noodles, soy sauce, egg — ready in 8 minutes</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">💊 Supplements Worth Taking as a UK Student</h4>
+            <ul class="explore-list">
+              <li><strong>Vitamin D</strong> — NHS recommends all UK residents take it October to March</li>
+              <li><strong>Omega-3</strong> — supports brain and mood health if you don't eat oily fish regularly</li>
+              <li><strong>Iron</strong> — especially important for female students, low iron causes fatigue</li>
+              <li><strong>B12</strong> — essential if vegan or vegetarian, deficiency causes serious fatigue</li>
+              <li>Always check with your GP before starting supplements if unsure</li>
+            </ul>
+          </div>
+          <div class="explore-yt-section">
+            <h4 class="explore-block-title">🎥 Watch & Learn (Free YouTube)</h4>
+            <div class="yt-links">
+              <a href="https://www.youtube.com/watch?v=7PMZB5OPQWI" target="_blank" class="yt-link">▶ Healthy Eating on a Student Budget — Sorted Food</a>
+              <a href="https://www.youtube.com/watch?v=R3G8noFnq5s" target="_blank" class="yt-link">▶ What I Eat in a Week as a Student (Healthy & Cheap)</a>
+              <a href="https://www.youtube.com/watch?v=ck4b4QRCV5Q" target="_blank" class="yt-link">▶ Meal Prep for Beginners — Budget Student Edition</a>
+            </div>
+          </div>
+          <div class="explore-pro-section">
+            <h4 class="explore-block-title">🔗 Professional Resources</h4>
+            <div class="pro-links">
+              <a href="https://www.nhs.uk/live-well/eat-well/" target="_blank" class="pro-link">🏥 NHS Eat Well Guide — Evidence based eating advice</a>
+              <a href="https://www.bbcgoodfood.com/recipes/collection/student-recipes" target="_blank" class="pro-link">👨‍🍳 BBC Good Food — Free student recipes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YOGA -->
+    <div class="tab-content" id="tab-yoga">
+      <div class="explore-section-card">
+        <div class="explore-section-header" style="background:linear-gradient(135deg,#ede9fe,#f5f3ff)">
+          <span style="font-size:2.5rem">🧘</span>
+          <div>
+            <h3 class="explore-section-title">Stress Relief — Exercise & Yoga</h3>
+            <p class="explore-section-tagline">Your bedroom floor is enough. No gym needed 💚</p>
+          </div>
+        </div>
+        <div class="explore-section-body">
+          <div class="explore-block">
+            <h4 class="explore-block-title">🧬 Why Exercise is the Best Mental Health Medicine</h4>
+            <ul class="explore-list">
+              <li>Exercise releases <strong>endorphins, serotonin and dopamine</strong> — same chemicals antidepressants target</li>
+              <li>Just 10 minutes of movement increases BDNF — a protein that grows new brain cells</li>
+              <li>Exercise reduces cortisol (stress hormone) for up to 24 hours after the session</li>
+              <li>Regular exercise improves sleep quality, focus, confidence and resilience</li>
+              <li>You will never regret a workout — but you will often regret skipping one</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🧘 Beginner Yoga — Start Here</h4>
+            <ul class="explore-list">
+              <li><strong>Child's pose</strong> — kneel, stretch arms forward, hold 1 minute — instantly calms nervous system</li>
+              <li><strong>Cat-cow stretch</strong> — on hands and knees, alternate arching and rounding back — releases desk tension</li>
+              <li><strong>Legs up the wall</strong> — lie back, legs straight up wall for 5 minutes — reduces anxiety immediately</li>
+              <li><strong>Forward fold</strong> — stand and hang loosely forward for 30 seconds — releases neck and shoulder tension</li>
+              <li>Yoga with Adriene on YouTube is completely free and perfect for beginners</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🌬️ Breathing Techniques That Actually Work</h4>
+            <ul class="explore-list">
+              <li><strong>Box breathing</strong> — in 4, hold 4, out 4, hold 4. Repeat 4 times — used by Navy SEALs</li>
+              <li><strong>4-7-8 breathing</strong> — in 4, hold 7, out 8 — activates calm response within 2 minutes</li>
+              <li><strong>Physiological sigh</strong> — double inhale through nose, long exhale through mouth — fastest stress relief known</li>
+              <li>Breathwork is free, available anywhere, works within minutes — no equipment needed</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🏃 Exercise Without a Gym</h4>
+            <ul class="explore-list">
+              <li><strong>NHS Couch to 5K</strong> — free app, zero to 5K in 9 weeks, thousands of students have done it</li>
+              <li><strong>7-minute workout</strong> — scientifically designed circuit, no equipment, proven effective</li>
+              <li><strong>10,000 steps</strong> — walk to lectures, take stairs, walk while on phone calls</li>
+              <li><strong>Bodyweight exercises</strong> — press-ups, squats, lunges — no membership needed</li>
+              <li>Check your university gym — student rates are usually heavily discounted or free</li>
+            </ul>
+          </div>
+          <div class="explore-yt-section">
+            <h4 class="explore-block-title">🎥 Free Yoga & Exercise YouTube</h4>
+            <div class="yt-links">
+              <a href="https://www.youtube.com/watch?v=v7AYKMP6rOE" target="_blank" class="yt-link">▶ Yoga for Stress & Anxiety — Yoga with Adriene (20 mins)</a>
+              <a href="https://www.youtube.com/watch?v=sTANio_2E0Q" target="_blank" class="yt-link">▶ 10 Min Morning Yoga for Students — Yoga with Adriene</a>
+              <a href="https://www.youtube.com/watch?v=4pKly2JojMw" target="_blank" class="yt-link">▶ Scientific 7 Minute Workout — No Equipment Needed</a>
+              <a href="https://www.youtube.com/watch?v=inpok4MKVLM" target="_blank" class="yt-link">▶ 5 Minute Meditation for Anxiety — Headspace</a>
+            </div>
+          </div>
+          <div class="explore-pro-section">
+            <h4 class="explore-block-title">🔗 Professional Resources</h4>
+            <div class="pro-links">
+              <a href="https://www.nhs.uk/live-well/exercise/" target="_blank" class="pro-link">🏥 NHS Exercise Guide — How much you actually need</a>
+              <a href="https://www.nhs.uk/live-well/couch-to-5k/" target="_blank" class="pro-link">🏃 NHS Couch to 5K — Free beginner running plan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUSIC -->
+    <div class="tab-content" id="tab-music">
+      <div class="explore-section-card">
+        <div class="explore-section-header" style="background:linear-gradient(135deg,#fce7f3,#fdf2f8)">
+          <span style="font-size:2.5rem">🎵</span>
+          <div>
+            <h3 class="explore-section-title">Music Healing</h3>
+            <p class="explore-section-tagline">One of the oldest and most powerful therapies — and it is free 💚</p>
+          </div>
+        </div>
+        <div class="explore-section-body">
+          <div class="explore-block">
+            <h4 class="explore-block-title">🧬 What Music Does to Your Brain</h4>
+            <ul class="explore-list">
+              <li>Music activates the <strong>dopamine reward system</strong> — same as food, exercise and love</li>
+              <li>Listening to music you love releases as much dopamine as eating chocolate</li>
+              <li>Slow tempo music reduces heart rate and blood pressure within minutes</li>
+              <li>Music at 60 beats per minute synchronises with resting heart rate, inducing calm</li>
+              <li>Singing — even alone in your room — releases oxytocin and reduces stress hormones</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">📚 Best Music for Studying</h4>
+            <ul class="explore-list">
+              <li><strong>Lo-fi hip hop</strong> — consistent, non-distracting beats that keep you in flow state</li>
+              <li><strong>Classical music</strong> — Mozart, Bach, Debussy are proven to aid concentration</li>
+              <li><strong>Brown noise or white noise</strong> — masks distractions without engaging your language brain</li>
+              <li><strong>Binaural beats at 40Hz</strong> — associated with focus and cognitive performance</li>
+              <li>Avoid music with lyrics when reading or writing — your brain tries to process both at once</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">😢 Music for Processing Emotions</h4>
+            <ul class="explore-list">
+              <li>Listening to sad music when sad is <strong>healthy</strong> — it validates and helps process feelings</li>
+              <li>Create playlists for different emotional states — gives you agency over how you feel</li>
+              <li>Use upbeat music to shift your mood when stuck — even if you don't feel like it, it works</li>
+              <li>432Hz tuned music promotes calm and healing — search it on YouTube for free</li>
+              <li>If a song makes you cry, let it — crying releases stress hormones and genuinely helps</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">💃 Active Music Therapy</h4>
+            <ul class="explore-list">
+              <li>Put on your favourite song and <strong>dance alone in your room</strong> for 3 minutes — genuine mood reset</li>
+              <li>Drum on your desk, tap your feet — rhythm is deeply calming to the nervous system</li>
+              <li>Learn one song on any instrument — the focus required is meditative</li>
+              <li>Hum or sing in the shower — vibrations calm your vagus nerve</li>
+            </ul>
+          </div>
+          <div class="explore-yt-section">
+            <h4 class="explore-block-title">🎥 Free Music & Sound Healing</h4>
+            <div class="yt-links">
+              <a href="https://www.youtube.com/watch?v=5qap5aO4i9A" target="_blank" class="yt-link">▶ Lo-fi Hip Hop Beats to Study & Relax — Lofi Girl</a>
+              <a href="https://www.youtube.com/watch?v=1ZYbU82GVz4" target="_blank" class="yt-link">▶ 432Hz Deep Healing Music — Stress Relief</a>
+              <a href="https://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank" class="yt-link">▶ Classical Music for Studying — 3 Hour Playlist</a>
+              <a href="https://www.youtube.com/watch?v=UNHQ7CRsn2o" target="_blank" class="yt-link">▶ Rain & Thunder Sounds for Sleep & Focus</a>
+            </div>
+          </div>
+          <div class="explore-pro-section">
+            <h4 class="explore-block-title">🔗 Professional Resources</h4>
+            <div class="pro-links">
+              <a href="https://www.bamt.org" target="_blank" class="pro-link">🎵 British Association for Music Therapy</a>
+              <a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/mindfulness/" target="_blank" class="pro-link">🏥 NHS Mindfulness — Free audio exercises</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FUN -->
+    <div class="tab-content" id="tab-fun">
+      <div class="explore-section-card">
+        <div class="explore-section-header" style="background:linear-gradient(135deg,#fef9c3,#fefce8)">
+          <span style="font-size:2.5rem">🎨</span>
+          <div>
+            <h3 class="explore-section-title">Fun Activities for Your Wellbeing</h3>
+            <p class="explore-section-tagline">Joy is not a luxury — it is a necessity 💚</p>
+          </div>
+        </div>
+        <div class="explore-section-body">
+          <div class="explore-block">
+            <h4 class="explore-block-title">🎨 Creative Activities</h4>
+            <ul class="explore-list">
+              <li><strong>Watercolour painting</strong> — forgiving, cheap to start, deeply meditative — you don't need to be good</li>
+              <li><strong>Doodling and zentangle</strong> — repetitive patterns calm the nervous system, just pen and paper needed</li>
+              <li><strong>Colouring books</strong> — adult colouring reduces anxiety as effectively as meditation in studies</li>
+              <li><strong>Photography</strong> — use your phone to notice beautiful things, changes how you see the world</li>
+              <li><strong>Creative journalling</strong> — write poetry, short stories or stream of consciousness — no rules</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🌱 Nature & Outdoor Activities</h4>
+            <ul class="explore-list">
+              <li><strong>Plant something</strong> — a small succulent costs £2, giving it daily care builds routine and purpose</li>
+              <li><strong>Walk without headphones</strong> — notice the world for 20 minutes, this is mindfulness in disguise</li>
+              <li><strong>Visit a park</strong> — regular park visits measurably improve mental health (University of Exeter research)</li>
+              <li><strong>Bird watching</strong> — sit near a window and observe birds for 10 minutes — genuinely calming</li>
+              <li><strong>Gardening</strong> — many universities have community gardens, soil contact increases serotonin</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🏃 Social & Active Fun</h4>
+            <ul class="explore-list">
+              <li><strong>Join one society</strong> — drama, chess, baking, coding — try something you wouldn't normally</li>
+              <li><strong>Running club</strong> — most universities have free ones — exercise and community in one</li>
+              <li><strong>Cook something new</strong> — try one new recipe per week, creative and genuinely mood boosting</li>
+              <li><strong>Volunteer</strong> — animal shelters, food banks, mentoring — fastest route to feeling meaningful</li>
+              <li><strong>Board game nights</strong> — organise one with flatmates, laughter and connection are medicine</li>
+            </ul>
+          </div>
+          <div class="explore-yt-section">
+            <h4 class="explore-block-title">🎥 Get Inspired on YouTube</h4>
+            <div class="yt-links">
+              <a href="https://www.youtube.com/watch?v=YpqT8QS-694" target="_blank" class="yt-link">▶ Watercolour Painting for Absolute Beginners — The Art Sherpa</a>
+              <a href="https://www.youtube.com/watch?v=F6eFFCi12v8" target="_blank" class="yt-link">▶ Beginner's Guide to Houseplants — Summer Rayne Oakes</a>
+              <a href="https://www.youtube.com/watch?v=0EnhVhDnRo4" target="_blank" class="yt-link">▶ NHS Couch to 5K — Week 1 Guided Run</a>
+            </div>
+          </div>
+          <div class="explore-pro-section">
+            <h4 class="explore-block-title">🔗 Professional Resources</h4>
+            <div class="pro-links">
+              <a href="https://www.mind.org.uk/information-support/tips-for-everyday-living/physical-activity-and-your-mental-health/" target="_blank" class="pro-link">💬 Mind UK — Physical activity and mental health</a>
+              <a href="https://www.nhs.uk/live-well/couch-to-5k/" target="_blank" class="pro-link">🏃 NHS Couch to 5K — Free running plan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPIRITUAL -->
+    <div class="tab-content" id="tab-spiritual">
+      <div class="explore-section-card">
+        <div class="explore-section-header" style="background:linear-gradient(135deg,#e0f2fe,#f0f9ff)">
+          <span style="font-size:2.5rem">🕊️</span>
+          <div>
+            <h3 class="explore-section-title">Spiritual Healing & Inner Peace</h3>
+            <p class="explore-section-tagline">Finding meaning, peace and connection — whatever that looks like for you 💚</p>
+          </div>
+        </div>
+        <div class="explore-section-body">
+          <div class="explore-block">
+            <h4 class="explore-block-title">🧘 Mindfulness — How to Actually Do It</h4>
+            <ul class="explore-list">
+              <li>Sit comfortably, close your eyes, focus only on the sensation of breathing</li>
+              <li>When thoughts come (and they will), notice them without judgement and return to breath</li>
+              <li>Start with just <strong>5 minutes</strong> — consistency matters more than duration</li>
+              <li>Daily mindfulness for 8 weeks physically changes brain structure — proven by MRI studies</li>
+              <li>The goal is not to empty your mind — it is to notice thoughts without being controlled by them</li>
+              <li>Insight Timer app has hundreds of free guided meditations</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🙏 Gratitude Practice — The Science</h4>
+            <ul class="explore-list">
+              <li>Write <strong>3 specific things</strong> you are grateful for each morning — vague ones are less effective</li>
+              <li>Gratitude journalling for 21 days creates measurable happiness increases lasting 6 months</li>
+              <li>Gratitude rewires your brain's negativity bias — human brains notice threats 5x more than positives</li>
+              <li>Be specific — "grateful my friend texted today" is more powerful than "grateful for friends"</li>
+              <li>Include tiny things — a good cup of tea, sunlight, a comfortable bed all count</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🌿 Nature as Spiritual Practice</h4>
+            <ul class="explore-list">
+              <li><strong>Shinrin-yoku</strong> (Japanese forest bathing) — walk slowly in nature, use all five senses</li>
+              <li>Being near trees lowers blood pressure and cortisol — even a city park counts</li>
+              <li>Watching a sunrise or sunset for 5 minutes is a form of natural meditation</li>
+              <li>Gardening connects you to cycles of life, growth and patience</li>
+              <li>Even sitting by a window with natural light for 10 minutes improves mood measurably</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🕯️ Daily Rituals for Inner Peace</h4>
+            <ul class="explore-list">
+              <li>Create a calming morning ritual — tea, stretch, gratitude — before looking at your phone</li>
+              <li>Light a candle and sit quietly for 10 minutes — rituals signal safety to your nervous system</li>
+              <li>Do one act of kindness daily — helping others is one of the fastest routes to feeling meaningful</li>
+              <li>Reflective journalling — ask yourself what you are learning, letting go of, wanting more of</li>
+              <li>Prayer, affirmations or intention setting — whatever aligns with your personal beliefs</li>
+            </ul>
+          </div>
+          <div class="explore-yt-section">
+            <h4 class="explore-block-title">🎥 Free Guided Meditation on YouTube</h4>
+            <div class="yt-links">
+              <a href="https://www.youtube.com/watch?v=inpok4MKVLM" target="_blank" class="yt-link">▶ 5 Minute Guided Meditation — Headspace</a>
+              <a href="https://www.youtube.com/watch?v=ZToicYcHIOU" target="_blank" class="yt-link">▶ Meditation for Beginners — Great Meditation</a>
+              <a href="https://www.youtube.com/watch?v=O-6f5wQXSu8" target="_blank" class="yt-link">▶ Loving Kindness Meditation — UCLA Mindful</a>
+              <a href="https://www.youtube.com/watch?v=1vx8iUvfyCY" target="_blank" class="yt-link">▶ Gratitude Meditation — 10 Minutes of Pure Calm</a>
+            </div>
+          </div>
+          <div class="explore-pro-section">
+            <h4 class="explore-block-title">🔗 Professional Resources</h4>
+            <div class="pro-links">
+              <a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/mindfulness/" target="_blank" class="pro-link">🏥 NHS Mindfulness — Free audio meditations</a>
+              <a href="https://www.mind.org.uk/information-support/drugs-and-treatments/mindfulness/" target="_blank" class="pro-link">💬 Mind UK — What is mindfulness?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANIMALS -->
+    <div class="tab-content" id="tab-animals">
+      <div class="explore-section-card">
+        <div class="explore-section-header" style="background:linear-gradient(135deg,#fef9c3,#fefce8)">
+          <span style="font-size:2.5rem">🐾</span>
+          <div>
+            <h3 class="explore-section-title">Animal Healing & Pet Therapy</h3>
+            <p class="explore-section-tagline">Animals reduce stress, loneliness and anxiety — science fully backs this 💚</p>
+          </div>
+        </div>
+        <div class="explore-section-body">
+          <div class="explore-block">
+            <h4 class="explore-block-title">🐶 How Animals Heal Us</h4>
+            <ul class="explore-list">
+              <li>Just <strong>10 minutes</strong> of petting a dog or cat measurably lowers cortisol and raises oxytocin</li>
+              <li>Many UK universities now have <strong>therapy dog sessions</strong> during exam season — check if yours does!</li>
+              <li>Animal-assisted therapy is now used in hospitals, care homes and schools across the UK</li>
+              <li>Even watching animals (videos or in person) has measurable calming effects on the nervous system</li>
+              <li>You don't need to own a pet to benefit — volunteering at a shelter gives all the same benefits</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🐱 Specific Animal Benefits</h4>
+            <ul class="explore-list">
+              <li><strong>Cats</strong> — purring vibrates at 25-50Hz, the same frequency used in medical ultrasound therapy</li>
+              <li><strong>Dogs</strong> — motivate exercise, reduce loneliness and provide unconditional positive regard</li>
+              <li><strong>Fish</strong> — watching an aquarium lowers heart rate and blood pressure within minutes</li>
+              <li><strong>Birds</strong> — bird watching for 10 minutes significantly improves mood and reduces anxiety</li>
+              <li><strong>Rabbits and guinea pigs</strong> — gentle handling reduces blood pressure in students during exams</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🐾 How to Access Animal Therapy Without a Pet</h4>
+            <ul class="explore-list">
+              <li>Volunteer at your <strong>local animal shelter</strong> — they always need help and it is deeply rewarding</li>
+              <li>Check your <strong>university wellbeing page</strong> for therapy animal events</li>
+              <li>Visit a friend who has a pet — even 30 minutes makes a difference</li>
+              <li>Cat cafes exist in most UK cities — spend an hour with cats over a coffee</li>
+              <li>Farm visits — many UK farms offer animal therapy experiences for students</li>
+            </ul>
+          </div>
+          <div class="explore-block">
+            <h4 class="explore-block-title">🌿 Fun Animal Facts That Will Make You Smile</h4>
+            <ul class="explore-list">
+              <li>🦦 Otters hold hands while sleeping so they don't drift apart from each other</li>
+              <li>🐘 Elephants comfort others who are distressed — they touch faces and make soothing sounds</li>
+              <li>🐧 Male penguins search entire beaches to find the perfect pebble as a proposal gift</li>
+              <li>🐄 Cows have best friends and become visibly stressed when separated from them</li>
+              <li>🐬 Dolphins have names for each other — unique signature whistles they use to call friends</li>
+            </ul>
+          </div>
+          <div class="explore-yt-section">
+            <h4 class="explore-block-title">🎥 Animal Therapy on YouTube (Free & Calming)</h4>
+            <div class="yt-links">
+              <a href="https://www.youtube.com/watch?v=OAFCqcAFNyk" target="_blank" class="yt-link">▶ 1 Hour of Cats Purring — Stress Relief & Sleep</a>
+              <a href="https://www.youtube.com/watch?v=rnBzQMBFtmw" target="_blank" class="yt-link">▶ Relaxing Aquarium Fish — 4K with Calming Music</a>
+              <a href="https://www.youtube.com/watch?v=fOzVDaYB3dA" target="_blank" class="yt-link">▶ Cute Baby Animals — Instant Mood Booster 🐣</a>
+              <a href="https://www.youtube.com/watch?v=SKJa3dOPAWk" target="_blank" class="yt-link">▶ Dogs Being Wholesome — 10 Minutes of Pure Joy 🐶</a>
+            </div>
+          </div>
+          <div class="explore-pro-section">
+            <h4 class="explore-block-title">🔗 Professional Resources</h4>
+            <div class="pro-links">
+              <a href="https://www.mind.org.uk/information-support/tips-for-everyday-living/nature-and-mental-health/" target="_blank" class="pro-link">💬 Mind UK — Nature, animals and mental health</a>
+              <a href="https://www.rspca.org.uk/adviceandwelfare/pets/general/bondsandbenefits" target="_blank" class="pro-link">🐾 RSPCA — Mental health benefits of animals</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORIES, FACTS & QUOTES -->
+    <div class="tab-content" id="tab-stories">
+      <div class="explore-section-card">
+        <div class="explore-section-header" style="background:linear-gradient(135deg,#fef3c7,#fffbeb)">
+          <span style="font-size:2.5rem">📖</span>
+          <div>
+            <h3 class="explore-section-title">Stories, Facts & Quotes</h3>
+            <p class="explore-section-tagline">Sometimes one story is all you need 💚</p>
+          </div>
+        </div>
+        <div class="explore-section-body">
+
+          <!-- STORIES -->
+          <h4 class="explore-block-title">📖 Motivational Stories — Click to Read</h4>
+          <div class="accordion-list">
+
+            <div class="accordion-item">
+              <button class="accordion-btn">🐢 The Tortoise & the Hare — But Make it Real</button>
+              <div class="accordion-body">
+                <p>There was a student who failed her first year exams. Not by a little — she failed badly. She could have quit. Instead she asked for help, retook the year, and graduated with a first class degree. She now works at a London hospital as a doctor. The students who graduated "on time" before her? Many never made it through professional training. She did. Slow and steady. Her story is not unique — it is just rarely told because we only celebrate the fast ones.</p>
+                <div class="story-moral">💚 Moral: Your timeline is not behind. It is just yours.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-btn">🌱 The Bamboo Tree</button>
+              <div class="accordion-body">
+                <p>When you plant a bamboo seed, nothing happens for four years. You water it, fertilise it, tend to it — and nothing visible happens. Then in year five, the bamboo grows 90 feet in six weeks. Was it doing nothing for four years? No — it was building roots strong enough to support what was coming. Some people give up on themselves in year four. Don't be one of them.</p>
+                <div class="story-moral">💚 Moral: Your invisible progress is still progress.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-btn">🦋 The Butterfly's Struggle</button>
+              <div class="accordion-body">
+                <p>A man found a butterfly cocoon and watched it struggling to emerge. He cut the cocoon open to help. The butterfly came out easily — but its wings were shrivelled and it could never fly. The struggle to exit the cocoon was what forced fluid into its wings, making them strong enough for flight. The struggle was the point. Your struggles right now are building something that ease never could.</p>
+                <div class="story-moral">💚 Moral: The hard parts are making you stronger, not breaking you.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-btn">⭐ You Are Already Enough</button>
+              <div class="accordion-body">
+                <p>A student asked her professor "When will I be good enough?" The professor picked up a £20 note and asked "Do you want this?" The student said yes. The professor crumpled it, threw it on the floor, stood on it. "Still want it?" Still yes. "It is still worth £20," he said. "No matter what has happened to you, no matter how crumpled or stepped on you feel — your value has never changed. It never will."</p>
+                <div class="story-moral">💚 Moral: Nothing that has happened to you has reduced your worth.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-btn">🔥 Thomas Edison — The 1000 Steps</button>
+              <div class="accordion-body">
+                <p>Thomas Edison was expelled from school at age 7 because his teacher said he was "too stupid to learn anything." He failed over 1,000 times trying to invent the lightbulb. A reporter asked "How does it feel to have failed 1,000 times?" Edison replied: "I didn't fail 1,000 times. The lightbulb was an invention with 1,000 steps." The next time you feel like you are failing — ask yourself: what step am I on?</p>
+                <div class="story-moral">💚 Moral: Failure is not the opposite of success. It is part of it.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-btn">🪨 The Boulder in the Road</button>
+              <div class="accordion-body">
+                <p>A king placed a large boulder in the middle of a road and watched. Many merchants came and walked around it, complaining the king kept bad roads. Then a peasant came with a heavy load. He set it down and pushed the boulder until it moved — and underneath found a bag of gold with a note: "The gold is for whoever removed the boulder." Every obstacle is also an opportunity. Most people just walk past it.</p>
+                <div class="story-moral">💚 Moral: The problem you solve is the reward you receive.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-btn">🕊️ Two Wolves</button>
+              <div class="accordion-body">
+                <p>A grandmother told her granddaughter: "Inside every person there is a battle between two wolves. One is fear, anger, self-doubt and despair. The other is courage, kindness, hope and love." The granddaughter asked: "Which wolf wins?" The grandmother smiled: "The one you feed." What you give your attention to grows. Feed your courage more than your fear — even just a little more each day.</p>
+                <div class="story-moral">💚 Moral: You become what you repeatedly choose to focus on.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-btn">🌊 The Surfer Who Kept Falling</button>
+              <div class="accordion-body">
+                <p>A student signed up for surfing lessons. Every time he stood up, he fell off. After two hours he sat exhausted and said "I keep falling. I am terrible at this." The instructor sat beside him and said: "You have stood up 47 times today. Most people stop at 3." Sometimes we are so focused on the falling that we forget to count how many times we got back up. You have gotten back up more times than you realise.</p>
+                <div class="story-moral">💚 Moral: Count your get-ups, not your falls.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-btn">🌻 The Sunflower Seed</button>
+              <div class="accordion-body">
+                <p>A sunflower seed was buried underground — dark, cold, alone. "This is the end," it thought. But what felt like burial was actually planting. What felt like darkness was soil full of nutrients. What felt like being stuck was the beginning of roots. The seed cracked open — which felt like breaking — and from that breaking came something that grew tall enough to reach the sun. Sometimes what feels like your lowest point is your planting season.</p>
+                <div class="story-moral">💚 Moral: Being buried is not the end. It might be the beginning.</div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button class="accordion-btn">🎻 The Broken Violin</button>
+              <div class="accordion-body">
+                <p>A famous violinist dropped his precious violin before a concert and it cracked. He paused, picked it up, and played the most beautiful concert of his life — on a broken instrument. Afterwards someone asked how he played so beautifully on a damaged violin. He said: "I have learned that sometimes it is the instrument with the cracks that makes the most beautiful music. The cracks are where the sound gets out." Your cracks are where your light gets out.</p>
+                <div class="story-moral">💚 Moral: Your cracks are where your light gets out.</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FUN FACTS -->
+          <h4 class="explore-block-title" style="margin-top:2rem">✨ Fun Facts — Click to Reveal</h4>
+          <div class="accordion-list">
+
+            <div class="accordion-item fact-item">
+              <button class="accordion-btn fact-btn">😄 Smiling — Even Fake Smiling</button>
+              <div class="accordion-body">
+                <p>Smiling — even when you don't feel like it — tricks your brain into feeling happier. Your brain cannot tell the difference between a real and a fake smile! The muscles used in smiling send signals to your brain that trigger genuine positive feelings. Try it right now 😄</p>
+              </div>
+            </div>
+
+            <div class="accordion-item fact-item">
+              <button class="accordion-btn fact-btn">🎵 Music = Chocolate for Your Brain</button>
+              <div class="accordion-body">
+                <p>Listening to music you love releases the same amount of dopamine as eating chocolate. Music literally activates the exact same reward pathway in your brain. This is why your favourite song can instantly shift your mood — it is a genuine chemical reaction!</p>
+              </div>
+            </div>
+
+            <div class="accordion-item fact-item">
+              <button class="accordion-btn fact-btn">🌿 20 Minutes in Nature</button>
+              <div class="accordion-body">
+                <p>Being in nature for just 20 minutes lowers your cortisol (stress hormone) by up to 20%. A walk in a park is a genuine medical intervention. Even just looking at trees through a window has measurable positive effects on blood pressure and mood.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item fact-item">
+              <button class="accordion-btn fact-btn">🤗 The 20 Second Hug</button>
+              <div class="accordion-body">
+                <p>A hug lasting 20 seconds releases oxytocin — the bonding hormone that reduces stress, lowers blood pressure and makes you feel genuinely safe. Quick hugs do not have the same effect — it specifically needs to be 20 seconds or longer. Time your next hug!</p>
+              </div>
+            </div>
+
+            <div class="accordion-item fact-item">
+              <button class="accordion-btn fact-btn">😴 Your Brain Cleans Itself at Night</button>
+              <div class="accordion-body">
+                <p>Your brain literally flushes out toxic waste products while you sleep — a process called the glymphatic system. Poor sleep does not just make you tired, it stops your brain from maintaining itself. This is why sleep deprivation is linked to Alzheimer's, depression and cognitive decline.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item fact-item">
+              <button class="accordion-btn fact-btn">✍️ Writing Before Exams Boosts Scores</button>
+              <div class="accordion-body">
+                <p>Writing about your worries for 10 minutes before an exam measurably improves your score. Getting worries out of your head and onto paper frees up working memory — the mental RAM your brain needs to perform under pressure. Try it before your next exam!</p>
+              </div>
+            </div>
+
+            <div class="accordion-item fact-item">
+              <button class="accordion-btn fact-btn">💧 1% Dehydration = 10% Less Brain Power</button>
+              <div class="accordion-body">
+                <p>Being just 1% dehydrated reduces your cognitive performance by up to 10%. Most people mistake dehydration for tiredness, brain fog or stress. Before reaching for coffee or assuming you need a break — drink a large glass of water and wait 10 minutes.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item fact-item">
+              <button class="accordion-btn fact-btn">🙏 Gratitude Changes Your Brain in 21 Days</button>
+              <div class="accordion-body">
+                <p>People who write 3 things they are grateful for daily for just 21 days show measurable increases in happiness that last for 6 months after they stop. Gratitude physically rewires your brain's negativity bias — the tendency to notice bad things 5x more than good ones.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item fact-item">
+              <button class="accordion-btn fact-btn">🧠 Your Brain Is More Active During Sleep</button>
+              <div class="accordion-body">
+                <p>Your brain is more active during REM sleep than during most of your waking hours. Dreams are your brain consolidating memories, processing emotions and making creative connections between ideas. Many great discoveries and creative breakthroughs have come from dreams!</p>
+              </div>
+            </div>
+
+            <div class="accordion-item fact-item">
+              <button class="accordion-btn fact-btn">🏃 Exercise Grows New Brain Cells</button>
+              <div class="accordion-body">
+                <p>Just 10 minutes of exercise increases BDNF — Brain Derived Neurotrophic Factor — a protein that literally grows new brain cells and strengthens connections between existing ones. Exercise is the closest thing we have to a brain fertiliser. It is more effective than most study techniques!</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- QUOTES -->
+          <h4 class="explore-block-title" style="margin-top:2rem">💬 Quotes — Click to Expand</h4>
+          <div class="accordion-list">
+
+            <div class="accordion-item quote-item">
+              <button class="accordion-btn quote-btn">💚 "You don't have to be great to start..."</button>
+              <div class="accordion-body">
+                <div class="quote-full">"You don't have to be great to start, but you have to start to be great."</div>
+                <div class="quote-author-full">— Zig Ziglar</div>
+                <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">Whatever you have been putting off — starting it badly is infinitely better than not starting at all.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item quote-item">
+              <button class="accordion-btn quote-btn">💚 "Comparison is the thief of joy"</button>
+              <div class="accordion-body">
+                <div class="quote-full">"Comparison is the thief of joy."</div>
+                <div class="quote-author-full">— Theodore Roosevelt</div>
+                <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">You are comparing your behind-the-scenes with everyone else's highlight reel. It is never a fair comparison.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item quote-item">
+              <button class="accordion-btn quote-btn">💚 "A masterpiece and a work in progress..."</button>
+              <div class="accordion-body">
+                <div class="quote-full">"You are allowed to be both a masterpiece and a work in progress simultaneously."</div>
+                <div class="quote-author-full">— Sophia Bush</div>
+                <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">You do not have to be finished to be worthy. You are enough right now, even as you grow.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item quote-item">
+              <button class="accordion-btn quote-btn">💚 "Sometimes we need to break before we shine"</button>
+              <div class="accordion-body">
+                <div class="quote-full">"It is okay to be a glowstick — sometimes we need to break before we shine."</div>
+                <div class="quote-author-full">— Unknown</div>
+                <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">Your difficult season is not wasted. It is preparing you for something brighter.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item quote-item">
+              <button class="accordion-btn quote-btn">💚 "You have been assigned this mountain..."</button>
+              <div class="accordion-body">
+                <div class="quote-full">"You have been assigned this mountain to show others it can be moved."</div>
+                <div class="quote-author-full">— Mel Robbins</div>
+                <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">Your struggle is not random. Someone else needs to see you get through it.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item quote-item">
+              <button class="accordion-btn quote-btn">💚 "Rest if you must, but don't you quit"</button>
+              <div class="accordion-body">
+                <div class="quote-full">"Rest if you must, but don't you quit."</div>
+                <div class="quote-author-full">— Edgar A. Guest</div>
+                <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">Rest is productive. Resting is not the same as quitting — it is how you build the energy to keep going.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item quote-item">
+              <button class="accordion-btn quote-btn">💚 "Forward is forward"</button>
+              <div class="accordion-body">
+                <div class="quote-full">"Your speed doesn't matter — forward is forward."</div>
+                <div class="quote-author-full">— Unknown</div>
+                <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">Stop measuring yourself by how fast you are moving. The only thing that matters is that you are still moving.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item quote-item">
+              <button class="accordion-btn quote-btn">💚 "The comeback is always greater..."</button>
+              <div class="accordion-body">
+                <div class="quote-full">"The comeback is always greater than the setback."</div>
+                <div class="quote-author-full">— Unknown</div>
+                <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">Every person you admire has a setback story. The setback is always part of the story — not the end of it.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="explore-yt-section" style="margin-top:1.5rem">
+            <h4 class="explore-block-title">🎥 More Inspiration on YouTube</h4>
+            <div class="yt-links">
+              <a href="https://www.youtube.com/watch?v=mgmVOuLgFB0" target="_blank" class="yt-link">▶ The Most Motivational Speech Ever — Fearless Soul</a>
+              <a href="https://www.youtube.com/watch?v=UNQhuFL6CWg" target="_blank" class="yt-link">▶ Steve Jobs Stanford Commencement — Stay Hungry, Stay Foolish</a>
+              <a href="https://www.youtube.com/watch?v=Lp7E973zozc" target="_blank" class="yt-link">▶ You Are Enough — A Short Film</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-right">
+    <div class="widget">
+      <h3 class="widget-title">🌿 Quick Reminder</h3>
+      <p style="font-size:0.83rem;color:var(--muted);line-height:1.7">You don't have to fix everything today. Just one small step forward is enough 💚</p>
+    </div>
+    <div class="widget">
+      <h3 class="widget-title">🆘 Need Help Now?</h3>
+      <a class="resource-item" href="https://www.samaritans.org" target="_blank">
+        <div class="resource-icon" style="background:#fdeee9">📞</div>
+        <div><div class="resource-name">Samaritans</div><div class="resource-desc">Free · 24/7 · 116 123</div></div>
+      </a>
+      <a class="resource-item" href="https://www.nhs.uk/mental-health/" target="_blank">
+        <div class="resource-icon" style="background:#dbeafe">🏥</div>
+        <div><div class="resource-name">NHS Mental Health</div><div class="resource-desc">nhs.uk/mental-health</div></div>
+      </a>
+      <a class="resource-item" href="https://giveusashout.org" target="_blank">
+        <div class="resource-icon" style="background:#dcfce7">📱</div>
+        <div><div class="resource-name">Shout</div><div class="resource-desc">Text SHOUT to 85258</div></div>
+      </a>
+    </div>
+    <div class="disclaimer">
+      💚 Content here is for general wellbeing. Always seek professional help if you are struggling.
+    </div>
+  </aside>
+</div>
+
+<!-- TAB & ACCORDION JAVASCRIPT -->
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.tab-jump').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      const tab = link.dataset.tab;
+      document.querySelector('.tab-btn[data-tab="' + tab + '"]').classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+    });
+  });
+
+  // Accordion
+  document.querySelectorAll('.accordion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      const isOpen = body.classList.contains('open');
+      // Close all in same list
+      btn.closest('.accordion-list').querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+      btn.closest('.accordion-list').querySelectorAll('.accordion-btn').forEach(b => b.classList.remove('open'));
+      if (!isOpen) {
+        body.classList.add('open');
+        btn.classList.add('open');
+      }
+    });
+  });
+</script>
+
+{% endblock %}

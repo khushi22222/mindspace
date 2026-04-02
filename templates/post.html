@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="layout">
+
+  <div style="grid-column: 1 / 3;">
+
+    <a href="{{ url_for('home') }}" class="back-link">← Back to all posts</a>
+
+    {% if post.show_crisis %}
+    <div class="crisis-card" style="margin-bottom:1rem">
+      <div class="crisis-icon">🌸</div>
+      <div>
+        <h4>The MindSpace community cares about you 💛</h4>
+        <p>If you are struggling right now, you do not have to face it alone.
+          <a href="https://www.samaritans.org" target="_blank">Samaritans</a>
+          are available 24/7 on <strong>116 123</strong> — free, confidential, no judgement.
+        </p>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if post.is_warned %}
+    <div style="background:#fef9c3;border:1.5px solid #fde68a;border-radius:10px;padding:0.6rem 0.9rem;font-size:0.82rem;color:#92400e;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem">
+      ⚠️ <span>This post contained language that was filtered. Please keep MindSpace a safe and kind space 💚 <strong>This post will be automatically removed after 72 hours.</strong></span>
+    </div>
+    {% endif %}
+
+    <div class="post-card post-card--full">
+      <div class="post-meta">
+        <div class="anon-avatar">{{ post.anon_emoji }}</div>
+        <span class="post-author">{{ post.anon_name }}</span>
+        <span class="post-time">{{ post.created_at[:10] }}</span>
+        <span class="tag" style="margin-left:auto">{{ post.category }}</span>
+      </div>
+      <p class="post-full-content">{{ post.content }}</p>
+      <div class="post-footer">
+        <form method="POST" action="{{ url_for('upvote_post', post_id=post.id) }}" style="display:inline">
+          <button type="submit" class="action-btn">▲ {{ post.upvotes }} upvotes</button>
+        </form>
+        <span class="action-btn">💬 {{ post.reply_count }} repl{{ 'y' if post.reply_count == 1 else 'ies' }}</span>
+        {% if post.can_edit or is_admin %}
+        <a href="{{ url_for('edit_post', post_id=post.id) }}" class="action-btn" style="color:#f59e0b">✏️ Edit</a>
+        <form method="POST" action="{{ url_for('delete_post', post_id=post.id) }}" style="display:inline" onsubmit="return confirm('Delete this post?')">
+          <button type="submit" class="action-btn" style="color:#ef4444">🗑️ Delete</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if post.show_cheerup %}
+    <div class="cheerup-box" style="margin-bottom:1rem">
+      <div class="cheerup-icon">🐻💚</div>
+      <div>
+        <div class="cheerup-title">Hey, we see you — and you matter 🫂</div>
+        <p class="cheerup-text">{{ post.ai_cheerup }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <h3 class="replies-heading">💬 {{ post.reply_count }} Repl{{ 'y' if post.reply_count == 1 else 'ies' }}</h3>
+
+    {% if replies %}
+      {% for reply in replies %}
+      <div class="post-card reply-card">
+        <div class="post-meta">
+          <div class="anon-avatar" style="width:28px;height:28px;font-size:0.85rem">{{ reply.anon_emoji }}</div>
+          <span class="post-author">{{ reply.anon_name }}</span>
+          <span class="post-time">{{ reply.created_at[:10] }}</span>
+        </div>
+        <p class="reply-content">{{ reply.content }}</p>
+        <div class="post-footer">
+          <form method="POST" action="{{ url_for('upvote_reply', reply_id=reply.id) }}" style="display:inline">
+            <button type="submit" class="action-btn">▲ {{ reply.upvotes }}</button>
+          </form>
+          {% if reply.can_delete or is_admin %}
+          <form method="POST" action="{{ url_for('delete_reply', reply_id=reply.id) }}" style="display:inline" onsubmit="return confirm('Delete this reply?')">
+            <button type="submit" class="action-btn" style="color:#ef4444">🗑️ Delete</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state" style="padding:1.5rem">
+        <p>No replies yet — be the first to show some support 💚</p>
+      </div>
+    {% endif %}
+
+    <div class="reply-form-card">
+      <h4 class="reply-form-title">💬 Leave an anonymous reply</h4>
+      <form method="POST" action="{{ url_for('add_reply', post_id=post.id) }}">
+        <textarea
+          name="content"
+          class="form-control form-textarea"
+          placeholder="Share your thoughts, advice, or just let them know they are not alone... 💚"
+          rows="4"
+          required
+          maxlength="500"
+        ></textarea>
+        <div class="form-actions" style="margin-top:0.8rem">
+          <small class="form-hint">You will appear as a random anonymous name 🦊</small>
+          <button type="submit" class="btn-post">Reply Anonymously 💚</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <aside class="sidebar-right" style="grid-column: 3;">
+    <div class="widget">
+      <h3 class="widget-title">🆘 Get Help Now</h3>
+      <div id="dynamic-helplines"></div>
+    </div>
+    <div class="disclaimer">
+      💚 <strong>MindSpace</strong> is peer support by students, for students. Not a substitute for professional help.
+    </div>
+  </aside>
+
+</div>
+
+{% endblock %}

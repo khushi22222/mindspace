@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MindSpace 💚 — Student Peer Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a class="logo" href="{{ url_for('home') }}">Mind<span>Space</span> 💚</a>
+    <form class="search-bar" method="GET" action="{{ url_for('home') }}">
+      <span>🔍</span>
+      <input type="text" name="q" placeholder="Search posts, topics..."/>
+    </form>
+    <div class="nav-right">
+      <span class="badge-anon">🔒 Always Anonymous</span>
+      <a href="{{ url_for('explore') }}" class="btn-secondary">✨ Explore</a>
+      <a href="{{ url_for('todays_win') }}" class="btn-secondary">☀️ Wins</a>
+      <a href="{{ url_for('emotions') }}" class="btn-secondary">🧠 Emotions</a>
+      <a href="{{ url_for('new_post') }}" class="btn-post">+ Share How You Feel</a>
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  {% block content %}{% endblock %}
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    💚 <strong>MindSpace</strong> is a peer support community built by students, for students.
+    It is <strong>not</strong> a substitute for professional help. All posts are 100% anonymous.
+    &nbsp;|&nbsp; <a href="/terms" style="color:var(--sage-dark);font-weight:600;">Terms &amp; Conditions</a>
+    &nbsp;|&nbsp; <a href="#" class="change-lang" style="color:var(--sage-dark);font-weight:600;">🌐 Change Language</a>
+    &nbsp;|&nbsp; This is a student project for educational purposes. &nbsp;|&nbsp; <a href="/admin/login" style="color:var(--muted);font-size:0.75rem;">Admin</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ── All helpline data by country ──────────────────────────────────────────
+    const HELPLINES = {
+      uk: [
+        { emoji: "📞", name: "Samaritans", number: "116 123", desc: "Free · 24/7" },
+        { emoji: "📱", name: "Shout", number: "Text SHOUT to 85258", desc: "Free · 24/7" },
+        { emoji: "🏥", name: "NHS 111", number: "111", desc: "Urgent mental health" },
+        { emoji: "🎓", name: "Student Minds", number: "studentminds.org.uk", desc: "Student support" },
+        { emoji: "🌸", name: "Papyrus", number: "0800 068 4141", desc: "Young people" },
+      ],
+      us: [
+        { emoji: "📞", name: "988 Crisis Lifeline", number: "988", desc: "Free · 24/7" },
+        { emoji: "📱", name: "Crisis Text Line", number: "Text HOME to 741741", desc: "Free · 24/7" },
+        { emoji: "🏥", name: "NAMI Helpline", number: "1-800-950-6264", desc: "Mental health info" },
+      ],
+      india: [
+        { emoji: "📞", name: "iCall", number: "9152987821", desc: "Mon-Sat 8am-10pm" },
+        { emoji: "📞", name: "Vandrevala Foundation", number: "1860-2662-345", desc: "Free · 24/7" },
+        { emoji: "🏥", name: "NIMHANS", number: "080-46110007", desc: "National helpline" },
+      ],
+      pakistan: [
+        { emoji: "📞", name: "Umang", number: "0317-4288665", desc: "Mental health helpline" },
+        { emoji: "📞", name: "Rozan Counselling", number: "051-2890505", desc: "Counselling support" },
+        { emoji: "🏥", name: "Rescue Emergency", number: "1122", desc: "Emergency services" },
+      ],
+      uae: [
+        { emoji: "📞", name: "National Crisis Line", number: "800-HOPE (4673)", desc: "Free · 24/7" },
+        { emoji: "📞", name: "Dubai Health Authority", number: "800-342", desc: "Mental health" },
+        { emoji: "🏥", name: "Emergency", number: "999", desc: "Emergency services" },
+      ],
+      china: [
+        { emoji: "📞", name: "Beijing Crisis Line", number: "010-82951332", desc: "24/7 support" },
+        { emoji: "📞", name: "Hope 24 Hotline", number: "400-161-9995", desc: "Crisis support" },
+        { emoji: "🏥", name: "Emergency", number: "120", desc: "Emergency medical" },
+      ],
+      france: [
+        { emoji: "📞", name: "Prévention Suicide", number: "3114", desc: "Free · 24/7" },
+        { emoji: "📞", name: "SOS Amitié", number: "09 72 39 40 50", desc: "Emotional support" },
+        { emoji: "🏥", name: "SAMU", number: "15", desc: "Medical emergency" },
+      ],
+      spain: [
+        { emoji: "📞", name: "Teléfono Esperanza", number: "717 003 717", desc: "Crisis · 24/7" },
+        { emoji: "📞", name: "Línea Suicida", number: "024", desc: "Free · 24/7" },
+        { emoji: "🏥", name: "Emergency", number: "112", desc: "Emergency services" },
+      ],
+      brazil: [
+        { emoji: "📞", name: "CVV", number: "188", desc: "Free · 24/7" },
+        { emoji: "🏥", name: "Emergency", number: "192", desc: "Medical emergency" },
+      ],
+      germany: [
+        { emoji: "📞", name: "Telefonseelsorge", number: "0800 111 0 111", desc: "Free · 24/7" },
+        { emoji: "📞", name: "Telefonseelsorge 2", number: "0800 111 0 222", desc: "Free · 24/7" },
+        { emoji: "🏥", name: "Emergency", number: "112", desc: "Emergency services" },
+      ],
+      poland: [
+        { emoji: "📞", name: "Telefon Zaufania", number: "116 123", desc: "Free · 24/7" },
+        { emoji: "🏥", name: "Emergency", number: "112", desc: "Emergency services" },
+      ],
+      romania: [
+        { emoji: "📞", name: "Antisuicide Hotline", number: "0800 801 200", desc: "Free · 24/7" },
+        { emoji: "🏥", name: "Emergency", number: "112", desc: "Emergency services" },
+      ],
+    };
+
+    // ── Swap helplines based on saved country ────────────────────────────────
+    function updateHelplines() {
+      const country = localStorage.getItem('mindspace_country') || 'uk';
+      const lines = HELPLINES[country] || HELPLINES['uk'];
+      const container = document.getElementById('dynamic-helplines');
+      if (!container) return;
+      container.innerHTML = lines.map(l => `
+        <div class="resource-item">
+          <div class="resource-icon" style="background:#fdeee9">${l.emoji}</div>
+          <div>
+            <div class="resource-name">${l.name}</div>
+            <div class="resource-desc">${l.number} · ${l.desc}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Run on page load
+    updateHelplines();
+
+    // ── Auto redirect to welcome if first visit ──────────────────────────────
+    if (!localStorage.getItem('mindspace_welcomed') && window.location.pathname !== '/welcome') {
+      window.location.href = '/welcome';
+    }
+
+    // ── Change language link ─────────────────────────────────────────────────
+    document.querySelectorAll('.change-lang').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('mindspace_welcomed');
+        window.location.href = '/welcome';
+      });
+    });
+  </script>
+
+</body>
+</html>

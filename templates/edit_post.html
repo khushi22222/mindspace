@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+    <div style="font-size:2.5rem;text-align:center;margin-bottom:0.5rem">✏️</div>
+    <h2 class="form-title">Edit Your Post</h2>
+    <p class="form-subtitle">Make your changes below 💚</p>
+
+    {% if warning %}
+    <div style="background:#fef9c3;border:1.5px solid #fde68a;border-radius:12px;padding:0.8rem 1rem;font-size:0.85rem;color:#92400e;margin-bottom:1rem;text-align:center">
+      {{ warning }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+      <div class="form-group">
+        <label class="form-label">Your post</label>
+        <textarea name="content" class="form-control form-textarea" rows="5" required maxlength="1000">{{ post.content }}</textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Topic</label>
+        <select name="category" class="form-control form-select" required>
+          {% for cat in categories %}
+          <option value="{{ cat.name }}" {% if cat.name == post.category %}selected{% endif %}>{{ cat.emoji }} {{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('view_post', post_id=post.id) }}" class="btn-cancel">← Cancel</a>
+        <button type="submit" class="btn-post">Save Changes 💚</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

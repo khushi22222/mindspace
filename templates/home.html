@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar-left">
+    <h3 class="sidebar-title">Topics</h3>
+    <a href="{{ url_for('home') }}" class="category-item {% if current_category == 'all' %}active{% endif %}">
+      <span>🌿</span> All Posts <span class="category-count">{{ stats.posts }}</span>
+    </a>
+    {% for cat in categories %}
+    <a href="{{ url_for('home', category=cat.slug) }}" class="category-item {% if current_category == cat.slug %}active{% endif %}">
+      <span>{{ cat.emoji }}</span> {{ cat.name }}
+    </a>
+    {% endfor %}
+
+    <hr class="divider"/>
+    <h3 class="sidebar-title">Explore</h3>
+    <a href="{{ url_for('home', sort='latest', category=current_category) }}" class="category-item {% if current_sort == 'latest' %}active{% endif %}">
+      🆕 Latest
+    </a>
+    <a href="{{ url_for('home', sort='top', category=current_category) }}" class="category-item {% if current_sort == 'top' %}active{% endif %}">
+      🔥 Top Posts
+    </a>
+    <a href="{{ url_for('todays_win') }}" class="category-item">
+      ☀️ Today's Win
+    </a>
+    <a href="{{ url_for('explore') }}" class="category-item">✨ Explore &amp; Thrive</a>
+    <a href="{{ url_for('emotions') }}" class="category-item">
+      🧠 Understand Emotions
+    </a>
+  </aside>
+
+  <!-- MAIN FEED -->
+  <main class="feed">
+    <div class="feed-header">
+      <h2 class="feed-title">
+        {% if search %}🔍 &ldquo;{{ search }}&rdquo;
+        {% elif current_category == "all" %}Recent Posts
+        {% else %}{{ current_category | replace("-", " ") | title }}{% endif %}
+      </h2>
+      <a href="{{ url_for('new_post') }}" class="btn-post">+ New Post</a>
+    </div>
+
+    {% if search %}
+    <div class="search-info">
+      {% if result_count == 0 %}
+        😔 No posts found for <strong>&ldquo;{{ search }}&rdquo;</strong> — why not <a href="{{ url_for('new_post') }}">start the conversation?</a>
+      {% elif result_count == 1 %}
+        Found <strong>1 post</strong> matching <strong>&ldquo;{{ search }}&rdquo;</strong> &mdash; <a href="{{ url_for('home') }}">clear search</a>
+      {% else %}
+        Found <strong>{{ result_count }} posts</strong> matching <strong>&ldquo;{{ search }}&rdquo;</strong> &mdash; <a href="{{ url_for('home') }}">clear search</a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if posts %}
+      {% for post in posts %}
+        {% if post.show_crisis %}
+        <div class="crisis-card">
+          <div class="crisis-icon">🌸</div>
+          <div>
+            <h4>The MindSpace community cares about you 💛</h4>
+            <p>If you're struggling right now, you don't have to face it alone.
+              <a href="https://www.samaritans.org" target="_blank">Samaritans</a>
+              are available 24/7 on <strong>116 123</strong> — free, confidential, no judgement.
+              <a href="https://www.nhs.uk/mental-health/" target="_blank">See NHS resources →</a>
+            </p>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="post-card">
+          <div class="post-meta">
+            <div class="anon-avatar">{{ post.anon_emoji }}</div>
+            <span class="post-author">{{ post.anon_name }}</span>
+            <span class="post-time">{{ post.created_at[:10] }}</span>
+          </div>
+          <a href="{{ url_for('view_post', post_id=post.id) }}" class="post-title">
+            {{ post.content[:120] }}{% if post.content|length > 120 %}...{% endif %}
+          </a>
+          <div class="post-footer">
+            <span class="tag">{{ post.category }}</span>
+            <div class="post-actions">
+              <form method="POST" action="{{ url_for('upvote_post', post_id=post.id) }}" style="display:inline">
+                <button type="submit" class="action-btn">▲ {{ post.upvotes }}</button>
+              </form>
+              <a href="{{ url_for('view_post', post_id=post.id) }}" class="action-btn">
+                💬 {{ post.reply_count }} repl{{ 'y' if post.reply_count == 1 else 'ies' }}
+              </a>
+              {% if post.can_edit or is_admin %}
+              <a href="{{ url_for('edit_post', post_id=post.id) }}" class="action-btn" style="color:#f59e0b">✏️ Edit</a>
+              <form method="POST" action="{{ url_for('delete_post', post_id=post.id) }}" style="display:inline" onsubmit="return confirm('Delete this post?')">
+                <button type="submit" class="action-btn" style="color:#ef4444">🗑️ Delete</button>
+              </form>
+              {% endif %}
+            </div>
+          </div>
+          {% if post.is_warned %}
+          <div style="background:#fef9c3;border:1.5px solid #fde68a;border-radius:10px;padding:0.6rem 0.9rem;font-size:0.82rem;color:#92400e;margin-top:0.8rem;display:flex;align-items:center;gap:0.5rem">
+            ⚠️ <span>This post contained language that was filtered. Please keep MindSpace a safe and kind space 💚 <strong>This post will be automatically removed after 72 hours.</strong></span>
+          </div>
+          {% endif %}
+
+          {% if post.show_cheerup %}
+          <div class="cheerup-box">
+            <div class="cheerup-icon">🐻💚</div>
+            <div>
+              <div class="cheerup-title">Hey, we see you — and you matter 🫂</div>
+              <p class="cheerup-text">{{ post.ai_cheerup }}</p>
+              <div class="cheerup-tags">
+                <a href="{{ url_for('view_post', post_id=post.id) }}" class="cheerup-link">💬 Be the first to reply</a>
+                <a href="https://www.nhs.uk/every-mind-matters/" target="_blank" class="cheerup-link">🧠 Self-care tips</a>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state">
+        <div style="font-size:3rem">🌿</div>
+        <h3>No posts yet in this topic</h3>
+        <p>Be the first to share — someone out there probably feels the same way.</p>
+        <a href="{{ url_for('new_post') }}" class="btn-post">+ Share How You Feel</a>
+      </div>
+    {% endif %}
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-right">
+    <div class="widget">
+      <h3 class="widget-title">👥 Community</h3>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num">{{ stats.posts }}</div>
+          <div class="stat-label">Posts</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">{{ stats.replies }}</div>
+          <div class="stat-label">Replies</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick links to new sections -->
+    <div class="widget">
+      <h3 class="widget-title">✨ Explore More</h3>
+      <a href="{{ url_for('todays_win') }}" class="explore-item">
+        <span class="explore-icon" style="background:#fef9c3">☀️</span>
+        <div>
+          <div class="resource-name">Today's Win</div>
+          <div class="resource-desc">Share something good!</div>
+        </div>
+      </a>
+      <a href="{{ url_for('emotions') }}" class="explore-item">
+        <span class="explore-icon" style="background:#ede9fe">🧠</span>
+        <div>
+          <div class="resource-name">Understand Emotions</div>
+          <div class="resource-desc">Tips & professional links</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="widget">
+      <h3 class="widget-title">🆘 Get Help Now</h3>
+      <div id="dynamic-helplines">
+        <!-- Filled by JavaScript based on selected country -->
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      💚 <strong>MindSpace</strong> is peer support by students, for students.
+      Not a substitute for professional help. Always anonymous.
+    </div>
+  </aside>
+</div>
+
+{% endblock %}

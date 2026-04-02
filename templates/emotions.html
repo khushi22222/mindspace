@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="layout">
+  <aside class="sidebar-left">
+    <h3 class="sidebar-title">Navigate</h3>
+    <a href="{{ url_for('home') }}" class="category-item">🌿 Back to Forum</a>
+    <a href="{{ url_for('todays_win') }}" class="category-item">☀️ Today's Win</a>
+    <hr class="divider"/>
+    <h3 class="sidebar-title">Remember</h3>
+    <p style="font-size:0.82rem;color:var(--muted);padding:0.5rem 0.3rem;line-height:1.6">
+      All emotions are valid. Understanding them is the first step to feeling better 💚
+    </p>
+  </aside>
+
+  <main class="feed">
+
+    <!-- HEADER -->
+    <div class="win-header">
+      <div style="font-size:2.5rem">🧠</div>
+      <div>
+        <h2 class="feed-title" style="margin-bottom:0.2rem">Understand Your Emotions</h2>
+        <p style="color:var(--muted);font-size:0.9rem">Click on what you're feeling right now — get tips and support 💙</p>
+      </div>
+    </div>
+
+    <!-- EMOTION PICKER -->
+    <div class="emotion-grid">
+      {% for emotion in emotions %}
+      <a href="{{ url_for('emotion_detail', slug=emotion.slug) }}" class="emotion-card" style="background:{{ emotion.bg }}">
+        <div class="emotion-emoji">{{ emotion.emoji }}</div>
+        <div class="emotion-name">{{ emotion.name }}</div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <!-- IF EMOTION SELECTED -->
+    {% if selected %}
+    <div class="emotion-detail-card">
+      <div class="emotion-detail-header" style="background:{{ selected.bg }}">
+        <span style="font-size:2.5rem">{{ selected.emoji }}</span>
+        <div>
+          <h3 style="font-family:'Fraunces',serif;font-size:1.3rem">{{ selected.name }}</h3>
+          <p style="font-size:0.85rem;opacity:0.8">{{ selected.tagline }}</p>
+        </div>
+      </div>
+
+      <div class="emotion-detail-body">
+        <h4 class="emotion-section-title">💬 What is this feeling?</h4>
+        <p class="emotion-text">{{ selected.description }}</p>
+
+        <h4 class="emotion-section-title">🌱 Tips that can help</h4>
+        <ul class="emotion-tips">
+          {% for tip in selected.tips %}
+          <li>{{ tip }}</li>
+          {% endfor %}
+        </ul>
+
+        <h4 class="emotion-section-title">🆘 Professional support</h4>
+        <div class="emotion-resources">
+          {% for res in selected.resources %}
+          <a href="{{ res.url }}" target="_blank" class="emotion-resource-link">
+            {{ res.emoji }} {{ res.name }} — <span>{{ res.desc }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-right">
+    <div class="widget">
+      <h3 class="widget-title">🌿 Did you know?</h3>
+      <p style="font-size:0.83rem;color:var(--muted);line-height:1.7">
+        1 in 4 students experience a mental health problem during their time at university.
+        You are absolutely not alone 💙
+      </p>
+    </div>
+    <div class="widget">
+      <h3 class="widget-title">🆘 Immediate Help</h3>
+      <a class="resource-item" href="https://www.samaritans.org" target="_blank">
+        <div class="resource-icon" style="background:#fdeee9">📞</div>
+        <div>
+          <div class="resource-name">Samaritans</div>
+          <div class="resource-desc">Free · 24/7 · 116 123</div>
+        </div>
+      </a>
+      <a class="resource-item" href="https://www.nhs.uk/mental-health/" target="_blank">
+        <div class="resource-icon" style="background:#dbeafe">🏥</div>
+        <div>
+          <div class="resource-name">NHS Mental Health</div>
+          <div class="resource-desc">nhs.uk/mental-health</div>
+        </div>
+      </a>
+      <a class="resource-item" href="https://giveusashout.org" target="_blank">
+        <div class="resource-icon" style="background:#dcfce7">📱</div>
+        <div>
+          <div class="resource-name">Shout</div>
+          <div class="resource-desc">Text SHOUT to 85258</div>
+        </div>
+      </a>
+    </div>
+    <div class="disclaimer">
+      💚 This page is for information only. Please seek professional help if you are struggling.
+    </div>
+  </aside>
+</div>
+
+{% endblock %}

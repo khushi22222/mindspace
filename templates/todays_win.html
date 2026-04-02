@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="layout">
+  <aside class="sidebar-left">
+    <h3 class="sidebar-title">Navigate</h3>
+    <a href="{{ url_for('home') }}" class="category-item">🌿 Back to Forum</a>
+    <a href="{{ url_for('emotions') }}" class="category-item">🧠 Understand Emotions</a>
+    <hr class="divider"/>
+    <h3 class="sidebar-title">Why share?</h3>
+    <p style="font-size:0.82rem;color:var(--muted);padding:0.5rem 0.3rem;line-height:1.6">
+      Sharing small wins reminds us — and others — that good moments exist even in hard times 💚
+    </p>
+  </aside>
+
+  <main class="feed">
+
+    <!-- HEADER -->
+    <div class="win-header">
+      <div style="font-size:2.5rem">☀️</div>
+      <div>
+        <h2 class="feed-title" style="margin-bottom:0.2rem">Today's Win</h2>
+        <p style="color:var(--muted);font-size:0.9rem">Not every day has to be perfect. Share one good thing — big or small 🌱</p>
+      </div>
+    </div>
+
+    <!-- POST A WIN FORM -->
+    <div class="win-form-card">
+      <h4 class="reply-form-title">☀️ Share your win anonymously</h4>
+      <form method="POST" action="{{ url_for('todays_win') }}">
+        <textarea
+          name="content"
+          class="form-control form-textarea"
+          placeholder="e.g. I finally submitted that essay 🎉 / I got out of bed today and that counts / My coffee was perfect this morning ☕"
+          rows="3"
+          required
+          maxlength="300"
+        ></textarea>
+        <div class="form-actions" style="margin-top:0.8rem">
+          <small class="form-hint">You'll appear as a random anonymous name 🦋</small>
+          <button type="submit" class="btn-win">Post My Win ☀️</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- WINS FEED -->
+    {% if wins %}
+      {% for win in wins %}
+      <div class="win-card">
+        <div class="post-meta">
+          <div class="anon-avatar">{{ win.anon_emoji }}</div>
+          <span class="post-author">{{ win.anon_name }}</span>
+          <span class="post-time">{{ win.created_at[:10] }}</span>
+          <span class="win-badge">☀️ Win</span>
+        </div>
+        <p class="win-content">{{ win.content }}</p>
+        <div class="post-footer">
+          <form method="POST" action="{{ url_for('upvote_win', win_id=win.id) }}" style="display:inline">
+            <button type="submit" class="action-btn">🎉 {{ win.cheers }} cheers</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state">
+        <div style="font-size:3rem">☀️</div>
+        <h3>No wins shared yet today!</h3>
+        <p>Be the first — even tiny wins count 💚</p>
+      </div>
+    {% endif %}
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-right">
+    <div class="widget">
+      <h3 class="widget-title">💡 Win Ideas</h3>
+      <div style="font-size:0.85rem;color:var(--muted);line-height:2">
+        ☀️ Got out of bed<br>
+        📚 Attended a lecture<br>
+        🍎 Ate a proper meal<br>
+        💧 Drank enough water<br>
+        🚶 Went for a walk<br>
+        📞 Called a friend<br>
+        ✅ Finished an assignment<br>
+        😴 Got a good sleep<br>
+        🧹 Tidied my room<br>
+        💬 Asked for help
+      </div>
+    </div>
+    <div class="disclaimer">
+      💚 Every win counts — no matter how small. You're doing better than you think.
+    </div>
+  </aside>
+</div>
+
+{% endblock %}
