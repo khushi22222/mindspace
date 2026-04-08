@@ -38,9 +38,18 @@ MindSpace is a full-stack web application where people can anonymously share the
 
 ## Screenshots
 
-> *(Screenshots coming soon — check the live app at [mindspace.pythonanywhere.com](https://mindspace.pythonanywhere.com/))*
+> <img width="897" height="475" alt="Screenshot 2026-04-08 220521" src="https://github.com/user-attachments/assets/8dbc33ad-624f-4561-86a9-fe20a5ead1fa" />
+
+<img width="225" height="359" alt="Screenshot 2026-04-08 220551" src="https://github.com/user-attachments/assets/25a202f5-82cb-4313-a933-03d31c935aea" />
+
+<img width="479" height="467" alt="Screenshot 2026-04-08 220900" src="https://github.com/user-attachments/assets/90d3865a-cddc-458b-90c5-dd945c87972d" />
+
+
+<img width="470" height="478" alt="Screenshot 2026-04-08 220917" src="https://github.com/user-attachments/assets/72d8cfea-0028-49e4-8650-09d3d4944a15" />
+
 
 ---
+<img width="222" height="246" alt="Screenshot 2026-04-08 221007" src="https://github.com/user-attachments/assets/1b15b525-ad41-4f2d-8150-0213ed2eebfb" />
 
 ## How to run locally
 
